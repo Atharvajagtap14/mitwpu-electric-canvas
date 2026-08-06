@@ -19,31 +19,7 @@ Always replace the **whole cell** — never patch individual lines.
 
 ## 📋 Posts
 
-# Block 0 · Setup & backend switch
-
-## Backend switch (get_llm)
-
-```python
-import os, getpass
-
-if not os.environ.get("OPENAI_API_KEY"):
-    os.environ["OPENAI_API_KEY"] = getpass.getpass("OpenAI API key (sk-...): ")
-
-PROVIDER = "openai"          # ← flip to "ollama" any time to go fully local
-
-def get_llm():
-    """Return a chat model for the selected backend."""
-    if PROVIDER == "openai":
-        from langchain_openai import ChatOpenAI
-        return ChatOpenAI(model="gpt-4o-mini", temperature=0)
-    elif PROVIDER == "ollama":
-        from langchain_ollama import ChatOllama
-        return ChatOllama(model="llama3.2:3b", temperature=0)
-    raise ValueError(f"Unknown provider: {PROVIDER}")
-
-llm = get_llm()
-print(llm.invoke("Reply with exactly: READY").content)
-```
+*(empty — nothing needed yet)*
 
 ---
 
